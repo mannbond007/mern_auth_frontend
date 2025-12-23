@@ -4,6 +4,7 @@ import { handleError, handleSuccess } from "../utils";
 
 const Signup = () => {
   const navigate = useNavigate();
+
   const [signupInfo, setSignupInfo] = useState({
     name: "",
     email: "",
@@ -29,7 +30,8 @@ const Signup = () => {
     }
 
     try {
-      const url = "http://localhost:8080/auth/signup";
+      const url = `${import.meta.env.VITE_API_URL}/auth/signup`;
+
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -44,18 +46,16 @@ const Signup = () => {
       if (success) {
         handleSuccess(message);
         setTimeout(() => navigate("/login"), 1000);
-      } else if (!success && error) {
+      } else {
         handleError(
-          error?.response?.data?.message ||
+          error?.message ||
             error?.details?.[0]?.message ||
-            error?.message ||
+            message ||
             "Unexpected error occurred"
         );
-      } else {
-        handleError(message);
       }
     } catch (error) {
-      handleError(error.message);
+      handleError(error.message || "Network error");
     }
   };
 
@@ -63,9 +63,7 @@ const Signup = () => {
     <>
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-        body {
-          font-family: "Poppins", sans-serif;
-        }
+        body { font-family: "Poppins", sans-serif; }
       `}</style>
 
       <section className="min-h-screen w-full bg-black flex items-center justify-center px-4">

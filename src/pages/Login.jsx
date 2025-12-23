@@ -10,7 +10,6 @@ const Login = () => {
     password: "",
   });
 
-  // ✅ FIXED
   const handleChange = (e) => {
     const { name, value } = e.target;
     setLoginInfo((prev) => ({
@@ -30,7 +29,9 @@ const Login = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:8080/auth/login", {
+      const url = `${import.meta.env.VITE_API_URL}/auth/login`;
+
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -44,7 +45,6 @@ const Login = () => {
       if (success) {
         handleSuccess(message || "Login successful");
 
-        // 🔑 store user & token
         localStorage.setItem("loggedInUser", JSON.stringify(user));
         localStorage.setItem("token", token);
 
@@ -65,23 +65,18 @@ const Login = () => {
     <>
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-        body {
-          font-family: "Poppins", sans-serif;
-        }
+        body { font-family: "Poppins", sans-serif; }
       `}</style>
 
       <section className="min-h-screen w-full bg-black flex items-center justify-center px-4">
-        {/* Glow */}
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none size-140 bg-green-500/30 rounded-full blur-[200px]" />
 
-        {/* Card */}
         <div className="w-full max-w-md bg-[#00A63E]/5 backdrop-blur-sm border border-white/10 rounded-xl p-8">
           <h2 className="text-white text-2xl font-medium text-center mb-6">
             Welcome Back
           </h2>
 
           <form className="space-y-5" onSubmit={handleLogin}>
-            {/* Email */}
             <div>
               <label className="block text-white text-sm mb-2">Email</label>
               <input
@@ -94,7 +89,6 @@ const Login = () => {
               />
             </div>
 
-            {/* Password */}
             <div>
               <label className="block text-white text-sm mb-2">Password</label>
               <input
@@ -107,7 +101,6 @@ const Login = () => {
               />
             </div>
 
-            {/* Button */}
             <button
               type="submit"
               className="w-full bg-linear-to-r from-green-950 to-green-600 hover:from-green-600 hover:to-green-950 text-white text-sm py-3 rounded-full transition duration-300"
@@ -116,13 +109,9 @@ const Login = () => {
             </button>
           </form>
 
-          {/* Signup link */}
           <p className="text-center text-sm text-white/60 mt-6">
             Don&apos;t have an account?{" "}
-            <Link
-              to="/signup"
-              className="text-green-400 hover:text-green-300"
-            >
+            <Link to="/signup" className="text-green-400 hover:text-green-300">
               Sign up
             </Link>
           </p>
